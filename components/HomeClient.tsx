@@ -369,7 +369,7 @@ export default function HomeClient({ only }: { only?: string }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="pj-banana" src="/design/banana.png" alt="Sesisir pisang" width={486} height={385} />
             <div className="pj-blob-cream">
-              <h2 className="pj-hist-h">Sejarah</h2>
+              <h2 className="pj-hist-h">{txt(content, "history.heading", "Sejarah")}</h2>
               <p className="pj-hist-p">
                 {txt(content, "history.text", "Sejak pertama kali berdiri, kami konsisten menjaga kualitas rasa melalui pemilihan pisang pilihan yang matang pas, adonan lembut berbalut daun suji alami, dipadu dengan gurihnya vla santan dan es yang menyegarkan. Kini, kami terus berkembang dan memperluas jangkauan melalui kemitraan di berbagai titik strategis agar dapat melayani pelanggan setia dengan lebih dekat dan cepat.")}
               </p>
