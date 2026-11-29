@@ -356,7 +356,7 @@ export default function HomeClient({ only }: { only?: string }) {
           <div className="pj-about-row pj-about-top">
             <div className="pj-pill pj-pill-1" aria-hidden="true" />
             <div className="pj-blob-dark">
-              <h2 className="pj-about-h">About Us</h2>
+              <h2 className="pj-about-h">{txt(content, "about.heading", "About Us")}</h2>
               <p className="pj-about-p">
                 {txt(content, "about.description", "Pisang Ijo adalah platform yang menghubungkan para pecinta kuliner tradisional Makassar dengan mitra UMKM dan kedai lokal terbaik di seluruh Jabodetabek. Kami berkomitmen untuk melestarikan cita rasa nusantara melalui kemudahan pemesanan online, jaminan kebersihan, serta standar kualitas bahan baku kelapa dan pisang pilihan yang selalu segar setiap hari.")}
               </p>
@@ -369,7 +369,7 @@ export default function HomeClient({ only }: { only?: string }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="pj-banana" src="/design/banana.png" alt="Sesisir pisang" width={486} height={385} />
             <div className="pj-blob-cream">
-              <h2 className="pj-hist-h">Sejarah</h2>
+              <h2 className="pj-hist-h">{txt(content, "history.heading", "Sejarah")}</h2>
               <p className="pj-hist-p">
                 {txt(content, "history.text", "Sejak pertama kali berdiri, kami konsisten menjaga kualitas rasa melalui pemilihan pisang pilihan yang matang pas, adonan lembut berbalut daun suji alami, dipadu dengan gurihnya vla santan dan es yang menyegarkan. Kini, kami terus berkembang dan memperluas jangkauan melalui kemitraan di berbagai titik strategis agar dapat melayani pelanggan setia dengan lebih dekat dan cepat.")}
               </p>
