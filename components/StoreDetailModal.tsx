@@ -29,7 +29,7 @@ export default function StoreDetailModal({
           <>
             <div className="detail-hero store-modal-hero">
               {imageList(store.image_url).length ? (
-                <ImageSlideshow value={store.image_url} alt={store.nama} />
+                <ImageSlideshow value={store.image_url} alt={store.nama} zoomable />
               ) : (
                 <div className="detail-hero-placeholder">Ceritanya Gambar Toko</div>
               )}
