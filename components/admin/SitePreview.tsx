@@ -31,8 +31,9 @@ export const LIST_TARGET: Record<string, { target: string; kind: "store" | "menu
 };
 
 export default function SitePreview({
-  target, content, patch,
+  target, content, patch, interactive = false,
 }: {
+  interactive?: boolean;
   target: string;
   content?: { key: string; data: Record<string, unknown> };
   patch?: PreviewPatch;
@@ -67,9 +68,9 @@ export default function SitePreview({
       src="/?pv=1"
       name="admin-preview"
       title="Live preview situs"
-      scrolling="no"
+      scrolling={interactive ? "yes" : "no"}
       loading="eager"
-      style={{ display: "block", width: "100%", height, border: 0, borderRadius: 8, background: "#FFFAEB", pointerEvents: "none" }}
+      style={{ display: "block", width: "100%", height, border: 0, borderRadius: 8, background: "#FFFAEB", pointerEvents: interactive ? "auto" : "none" }}
     />
   );
 }

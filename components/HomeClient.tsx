@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -115,6 +115,7 @@ export default function HomeClient({ only }: { only?: string }) {
   }, [data, pv]);
 
   // Tampilkan hanya bagian yang sedang diedit: scroll ke sana & kabari tinggi iframe ke admin
+  const lastScrolledTarget = useRef<string | null>(null);
   useEffect(() => {
     if (!previewMode || !pv) return;
     const t = pv.target;
@@ -122,6 +123,15 @@ export default function HomeClient({ only }: { only?: string }) {
     if (header) header.style.display = t === "footer" ? "none" : "";
     document.documentElement.style.scrollbarWidth = "none";
     const measure = () => {
+      // Kunci preview ke satu section: sembunyikan semua section lain supaya scroll/klik hanya di section ini
+      for (const id of ["beranda", "toko-populer", "menu", "tentang", "testimoni", "cari-toko", "faq", "kontak"]) {
+        const sec = document.getElementById(id);
+        if (sec) sec.style.display = id === t ? "" : "none";
+      }
+      const cf = document.querySelector(".pj-cf") as HTMLElement | null;
+      if (cf) cf.style.display = t === "kontak" || t === "footer" ? "" : "none";
+      const foot = document.querySelector(".pj-footer") as HTMLElement | null;
+      if (foot) foot.style.display = t === "kontak" ? "none" : "";
       const el = t === "header" ? header : t === "footer" ? document.querySelector(".pj-footer") : document.getElementById(t);
       if (!el) return;
       const headerH = header && t !== "footer" ? header.getBoundingClientRect().height : 0;
@@ -130,7 +140,11 @@ export default function HomeClient({ only }: { only?: string }) {
       // hero menimpa header, jadi mulai dari atas; section lain ditampilkan bersama header
       const top = t === "header" || t === "beranda" ? 0 : Math.max(0, absTop - headerH);
       const height = t === "header" ? r.height : absTop + r.height - top;
-      window.scrollTo(0, top);
+      // scroll ke section hanya saat target berganti, supaya scroll/klik admin di preview tidak di-reset
+      if (lastScrolledTarget.current !== t) {
+        lastScrolledTarget.current = t;
+        window.scrollTo(0, top);
+      }
       window.parent.postMessage({ type: "pv-size", height: Math.ceil(height) }, window.location.origin);
     };
     measure();
