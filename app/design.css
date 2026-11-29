@@ -124,7 +124,10 @@ body{background:#FFFAEB;overflow-x:clip;}
 .pj-sec .pj-menu-h{font-size:clamp(2.5rem,5.55vw,5rem);line-height:1.15;text-align:center;color:#2F4321;}
 .pj-menu-sub{margin-top:.75rem;font-family:var(--pj-slab);font-size:clamp(1rem,1.3vw,1.19rem);line-height:1.6;text-align:center;color:#2F4321;}
 .pj-menu-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"p g n";align-items:center;gap:clamp(.5rem,1.2vw,1.25rem);margin-top:clamp(2rem,5vw,4.5rem);}
-.pj-menu-grid{grid-area:g;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.2rem);padding-block:1.5rem;}
+.pj-menu-grid{--g:clamp(1rem,2.4vw,2.2rem);--cols:4;grid-area:g;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);padding-block:1.5rem;}
+.pj-menu-grid>.pj-mc{flex:0 0 calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols));min-width:0;}
+.pj-menu-grid:has(>.pj-mc:nth-child(2):last-child){--cols:3;}
+.pj-menu-grid:has(>.pj-mc:only-child){--cols:3;}
 .pj-arrow-sm{width:2rem;height:2rem;padding:0;border:1px solid #2F4321;border-radius:50%;background:#FFFAEB;display:flex;align-items:center;justify-content:center;z-index:3;}
 .pj-arrow-sm:disabled{opacity:.35;cursor:not-allowed;}
 .pj-menu-prev{grid-area:p;}.pj-menu-next{grid-area:n;}
@@ -148,10 +151,10 @@ body{background:#FFFAEB;overflow-x:clip;}
   .pj-mc:hover .pj-mc-heart.saved{background:#F6D9DE;color:#B23A55;}
   .pj-mc:hover .pj-mc-name{color:#FFFAEB;}
 }
-@media (max-width:75rem){.pj-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:75rem){.pj-menu-grid,.pj-menu-grid:has(>.pj-mc:nth-child(2):last-child),.pj-menu-grid:has(>.pj-mc:only-child){--cols:2;}}
 @media (max-width:40rem){
   .pj-menu-stage{grid-template-columns:1fr 1fr;grid-template-areas:"g g" "p n";gap:.5rem 1rem;}
-  .pj-menu-grid{grid-template-columns:minmax(0,1fr);max-width:22rem;justify-self:center;width:100%;}
+  .pj-menu-grid,.pj-menu-grid:has(>.pj-mc:nth-child(2):last-child),.pj-menu-grid:has(>.pj-mc:only-child){--cols:1;max-width:22rem;justify-self:center;width:100%;}
   .pj-menu-prev{justify-self:end;}.pj-menu-next{justify-self:start;}
 }
 
