@@ -275,6 +275,7 @@ export default function HomeClient({ only }: { only?: string }) {
     <>
       <Navbar
         logoText={txt(content, "site.logo_text", "Pisang Ijo")}
+        content={content}
         user={user}
         onLogin={() => setAuthTab("login")}
         onLogout={logout}
