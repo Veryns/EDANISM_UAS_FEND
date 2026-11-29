@@ -12,6 +12,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { ChevronIcon } from "@/components/PjIcons";
 import AuthModal from "@/components/AuthModal";
 import ReviewModal from "@/components/ReviewModal";
+import PjSelect from "@/components/PjSelect";
 import StoreDetailModal from "@/components/StoreDetailModal";
 import MenuDetailModal from "@/components/MenuDetailModal";
 import { scrollToId, storeIsOpen, txt, type Content, type SiteData, type User } from "@/lib/home";
@@ -417,17 +418,10 @@ export default function HomeClient({ only }: { only?: string }) {
             </div>
             <div className="pj-field pj-fl-2">
               <label htmlFor="filterStatus">Status Toko</label>
-              <select id="filterStatus" className="pj-fi-2" value={fStatus} onChange={(e) => setFStatus(e.target.value)}>
-                <option>Semua Status</option>
-                <option>Buka</option>
-                <option>Tutup</option>
-              </select>
+              <PjSelect id="filterStatus" value={fStatus} onChange={setFStatus} options={["Semua Status", "Buka", "Tutup"]} />
             </div>
             <div className="pj-field">
-              <select id="filterSort" aria-label="Urutkan" className="pj-fi-3" value={fSort} onChange={(e) => setFSort(e.target.value)}>
-                <option>Rating Tertinggi</option>
-                <option>Nama A-Z</option>
-              </select>
+              <PjSelect id="filterSort" ariaLabel="Urutkan" value={fSort} onChange={setFSort} options={["Rating Tertinggi", "Nama A-Z"]} />
             </div>
             <button type="submit" className="pj-fbtn">Cari</button>
           </form>
