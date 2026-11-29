@@ -579,3 +579,50 @@ body{background:#FFFAEB;overflow-x:clip;}
 /* soft shade so white arrows stay readable on bright photos */
 .pj-store-media::after,.pj-row-img:has(.image-slideshow)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 22%,transparent 78%,rgba(0,0,0,.22));}
 .pj-store-media .image-slide-arrow,.pj-row-img .image-slide-arrow{z-index:3;}
+
+/* ===== Border kartu toko (gradient ring + putar saat hover) ===== */
+@property --pj-ang{syntax:"<angle>";inherits:false;initial-value:0deg;}
+.pj-store-grid .pj-store{
+  --bw:.3rem;
+  border:var(--bw) solid transparent;
+  background:
+    linear-gradient(#FFFAEB,#FFFAEB) padding-box,
+    conic-gradient(from var(--pj-ang),#E8A33D,#B23A55,#6F8065,#F6D9DE,#E8A33D) border-box;
+  box-shadow:0 10px 26px rgba(10,32,24,.28);
+  animation:pj-ring-spin 9s linear infinite;
+}
+.pj-store-grid .pj-store .pj-store-media{border-radius:calc(var(--r) - var(--bw)) calc(var(--r) - var(--bw)) 0 0;}
+@keyframes pj-ring-spin{to{--pj-ang:360deg;}}
+@media (hover:hover){
+  .pj-store-grid .pj-store:hover{animation-duration:3s;box-shadow:0 16px 34px rgba(10,32,24,.4),0 0 0 .2rem rgba(232,163,61,.35);}
+}
+
+/* ===== Animasi tombol love/like ===== */
+.heart-fx{overflow:visible;transition:transform .18s ease,background-color .2s ease,color .2s ease;}
+.heart-fx svg{transition:transform .2s ease;transform-origin:center;}
+.heart-fx.saved svg{animation:heart-idle 2.8s ease-in-out infinite;}
+@media (hover:hover){
+  .heart-fx:hover{transform:scale(1.14);}
+  .heart-fx:hover svg{animation:heart-beat .7s ease-in-out infinite;}
+}
+.heart-fx:active{transform:scale(.9);}
+@keyframes heart-idle{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.14)}90%{transform:scale(1.02)}95%{transform:scale(1.1)}}
+@keyframes heart-beat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}50%{transform:scale(1)}75%{transform:scale(1.18)}}
+
+.heart-fx.anim-like svg{animation:heart-pop .6s cubic-bezier(.2,1.4,.4,1);}
+@keyframes heart-pop{0%{transform:scale(.2) rotate(-25deg)}45%{transform:scale(1.55) rotate(10deg)}70%{transform:scale(.9) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+.heart-fx.anim-like::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #B23A55;pointer-events:none;animation:heart-ring .6s ease-out forwards;}
+@keyframes heart-ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.heart-fx.anim-unlike svg{animation:heart-unlike .4s ease;}
+@keyframes heart-unlike{0%{transform:scale(1)}30%{transform:scale(.6) rotate(12deg)}60%{transform:scale(1.1) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
+
+.heart-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4;}
+.heart-burst i{position:absolute;left:-.2rem;top:-.2rem;width:.4rem;height:.4rem;border-radius:50%;background:#E8A33D;opacity:0;animation:heart-spark .6s ease-out forwards;}
+.heart-burst i:nth-child(even){background:#B23A55;width:.3rem;height:.3rem;}
+@keyframes heart-spark{
+  0%{opacity:1;transform:rotate(var(--a)) translateY(-.8rem) scale(1)}
+  100%{opacity:0;transform:rotate(var(--a)) translateY(-1.9rem) scale(.3)}
+}
+@media (prefers-reduced-motion:reduce){
+  .pj-store-grid .pj-store,.heart-fx svg,.heart-fx::after,.heart-burst i{animation:none !important;}
+}

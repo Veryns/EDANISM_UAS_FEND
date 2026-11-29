@@ -1,6 +1,6 @@
 "use client";
 
-import { HeartIcon } from "@/components/PjIcons";
+import HeartButton from "@/components/HeartButton";
 import { imageList, type MenuItem } from "@/lib/home";
 
 // slot 0..3 -> kartu tengah (slot 1) disorot seperti pada desain
@@ -22,17 +22,8 @@ export default function MenuCard({
         // eslint-disable-next-line @next/next/no-img-element
         <img className="pj-mc-img" src={img} alt={menu.nama} />
       )}
-      <div className="pj-mc-head">
-        <h3 className="pj-mc-name">{menu.nama}</h3>
-        <button
-          className={"pj-mc-heart" + (wished ? " saved" : "")}
-          type="button"
-          title={wished ? "Hapus dari List Aku" : "Simpan ke List Aku"}
-          onClick={(e) => { e.stopPropagation(); onWish(); }}
-        >
-          <HeartIcon size={20} fill="currentColor" filled />
-        </button>
-      </div>
+      <HeartButton className="pj-mc-heart" wished={wished} onToggle={onWish} size={20} fill="currentColor" />
+      <h3 className="pj-mc-name">{menu.nama}</h3>
       <p className="pj-mc-rate">
         {hasRating ? (<><b>★</b> {menu.rating} <small>( {menu.ulasan_count} ulasan )</small></>) : <small>Belum ada rating</small>}
       </p>
