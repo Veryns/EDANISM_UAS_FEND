@@ -164,19 +164,20 @@ h1,h2,h3{font-family:'Fraunces',serif;color:var(--green-deep);margin:0;}
   margin-bottom:0;
 }
 
-/* Form pendek (1-2 field): daftar langsung di bawah form, preview tetap penuh di kolom kanan tanpa mendorong daftar */
+/* Halaman dengan form + daftar (Stores, Menu, Reviews, FAQ): daftar langsung di bawah form,
+   preview tetap penuh di kolom kanan dan tidak mendorong daftar ke bawah */
 @media (min-width:1001px){
-  .adm-page:has(> .form-preview-row.compact){
+  .adm-page:has(> .form-preview-row):has(> .list-block){
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(320px,460px);
     grid-template-rows:auto auto 1fr;
     column-gap:14px;
     align-items:start;
   }
-  .adm-page:has(> .form-preview-row.compact) > .form-preview-row.compact{display:contents;}
-  .form-preview-row.compact .content-form{grid-column:1;grid-row:1;}
-  .form-preview-row.compact .preview-pane{grid-column:2;grid-row:1 / span 3;}
-  .adm-page:has(> .form-preview-row.compact) > .list-block{grid-column:1;grid-row:2;}
+  .adm-page:has(> .list-block) > .form-preview-row{display:contents;}
+  .adm-page:has(> .list-block) > .form-preview-row .content-form{grid-column:1;grid-row:1;}
+  .adm-page:has(> .list-block) > .form-preview-row .preview-pane{grid-column:2;grid-row:1 / span 3;}
+  .adm-page:has(> .form-preview-row) > .list-block{grid-column:1;grid-row:2;}
 }
 
 .content-form{

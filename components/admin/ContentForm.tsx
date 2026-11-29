@@ -44,7 +44,7 @@ export default function ContentForm({ contentKey, onAuthFail }: { contentKey: st
   if (!loaded) return <SkeletonForm fields={Math.min(cfg.fields.length, 5)} />;
 
   return (
-    <div className={"form-preview-row" + (cfg.fields.length <= 2 ? " compact" : "")}>
+    <div className="form-preview-row">
       <form className="content-form" onSubmit={save}>
         <h3 className="sub-heading">{cfg.title}</h3>
         <div className="fields">
