@@ -12,6 +12,7 @@ function socialHref(raw: string): string | null {
 export default function Footer({ content = {} }: { content?: Content }) {
   const instagram = socialHref(txt(content, "footer.instagram_url", ""));
   const tiktok = socialHref(txt(content, "footer.tiktok_url", ""));
+  const facebook = socialHref(txt(content, "footer.facebook_url", ""));
 
   return (
     <footer className="pj-sec pj-footer">
@@ -38,7 +39,14 @@ export default function Footer({ content = {} }: { content?: Content }) {
                 >
                   <FaTiktok />
                 </a>
-                <a href="#" aria-label="Facebook"><FaFacebook /></a>
+                <a
+                  aria-label="Facebook"
+                  {...(facebook
+                    ? { href: facebook, target: "_blank", rel: "noopener noreferrer" }
+                    : { "aria-disabled": true })}
+                >
+                  <FaFacebook />
+                </a>
               </span>
             </div>
           </div>
