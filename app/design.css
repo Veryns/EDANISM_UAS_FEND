@@ -183,13 +183,27 @@ body{background:#FFFAEB;overflow-x:clip;}
 .pj-pill-2::before{left:calc(var(--px) - 100vw);width:calc(var(--a) + 100vw);}
 .pj-about-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem);}
 .pj-about-bottom{margin-top:clamp(-3rem,-3vw,0rem);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);}
-.pj-blob-dark,.pj-blob-cream{position:relative;padding:clamp(2.5rem,5.8vw,5.2rem) clamp(2rem,6vw,5.6rem) clamp(2.5rem,6vw,5.6rem);min-height:clamp(18rem,33vw,29.7rem);}
+.pj-blob-dark,.pj-blob-cream{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;
+  /* bentuk SVG diregangkan ke kotak; teks diberi bantalan persen (relatif lebar blob) agar selalu di area aman bentuk organik */
+  aspect-ratio:var(--blob-ar);}
+.pj-blob-dark{--blob-ar:924/609;padding:12.5% 16% 14% 16%;}
+.pj-blob-cream{--blob-ar:918/703;padding:24.5% 16% 14% 26%;}
 .pj-blob-dark{background:url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 viewBox=%220 0 924 609%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M437.304 517.005C518.1 549.544 593.51 569.061 652.481 548.825C769.328 533.242 850.35 476.136 900.839 383.639C951.433 271.443 915.056 174.312 811.65 88.7925C698.842 16.5715 581.208 18.0505 459.48 82.0665C422.57 96.9335 387.709 95.8405 357.026 62.2295C243.7 -26.2035 135.198 -16.0085 30.1683 65.1675C-49.1647 147.878 -68.5007 225.9 -0.199703 297.069C58.0043 334.778 99.4913 377.694 66.1543 443.908C63.9983 516.256 87.5833 576.635 190.506 600.119C257.718 621.044 309.705 601.036 353.455 558.885C378.902 535.641 405.998 518.513 437.304 517.005Z%22 fill=%22%2317381B%22/%3E %3C/svg%3E") 0 0/100% 100% no-repeat;}
-.pj-blob-cream{background:url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 viewBox=%220 0 918 703%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M750.791 228.343C731.539 198.445 723.893 144.872 710.924 97.2997C691.386 57.8947 665.271 30.2347 631.188 16.8077C548.834 -28.8203 476.66 26.3737 405.101 87.6607C378.197 108.22 346.949 118.568 312.076 120.386C167.182 142.5 59.6789 188.996 23.9909 282.318C-7.39809 368.478 -9.26909 440.37 26.0109 494.309C81.1259 605.192 169.15 665.158 284.998 682.077C328.695 687.693 367.364 684.055 399.129 667.71C450.038 655.027 493.025 648.147 519.669 653.238C563.317 666.1 607.634 681.426 650.282 690.481C729.07 712.797 791.891 704.086 839.455 665.721C922.647 614.899 939.668 550.7 939.971 483.123C927.806 397.769 884.062 337.877 825.782 289.707C792.151 257.828 768.908 253.86 750.791 228.343Z%22 fill=%22%23FFFAEB%22/%3E %3C/svg%3E") 0 0/100% 100% no-repeat;text-align:right;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;}
-.pj-sec .pj-about-h{font-size:clamp(2.25rem,4vw,3.625rem);line-height:1.2;color:#FFFAEB;}
-.pj-about-p{margin-top:.9rem;font-size:clamp(1rem,1.35vw,1.22rem);line-height:1.44;color:#FFFAEB;}
-.pj-sec .pj-hist-h{font-size:clamp(2.5rem,4.86vw,4.375rem);line-height:1.2;text-align:right;color:#17381B;}
-.pj-hist-p{margin-top:.9rem;font-size:clamp(1rem,1.3vw,1.1875rem);line-height:1.47;text-align:right;color:#17381B;}
+.pj-blob-cream{background:url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 viewBox=%220 0 918 703%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M750.791 228.343C731.539 198.445 723.893 144.872 710.924 97.2997C691.386 57.8947 665.271 30.2347 631.188 16.8077C548.834 -28.8203 476.66 26.3737 405.101 87.6607C378.197 108.22 346.949 118.568 312.076 120.386C167.182 142.5 59.6789 188.996 23.9909 282.318C-7.39809 368.478 -9.26909 440.37 26.0109 494.309C81.1259 605.192 169.15 665.158 284.998 682.077C328.695 687.693 367.364 684.055 399.129 667.71C450.038 655.027 493.025 648.147 519.669 653.238C563.317 666.1 607.634 681.426 650.282 690.481C729.07 712.797 791.891 704.086 839.455 665.721C922.647 614.899 939.668 550.7 939.971 483.123C927.806 397.769 884.062 337.877 825.782 289.707C792.151 257.828 768.908 253.86 750.791 228.343Z%22 fill=%22%23FFFAEB%22/%3E %3C/svg%3E") 0 0/100% 100% no-repeat;}
+.pj-sec .pj-about-h,.pj-sec .pj-hist-h{position:relative;font-size:clamp(2.25rem,4.4vw,4rem);line-height:1.1;text-align:left;padding-bottom:.32em;}
+/* efek judul: bayangan berlapis (timbul) + garis aksen yang tumbuh saat section masuk layar */
+.pj-sec .pj-about-h{color:#FFFAEB;text-shadow:1px 1px 0 #6F8065,2px 2px 0 #6F8065,3px 3px 0 #5B664E,5px 6px 10px rgba(0,0,0,.45);}
+.pj-sec .pj-hist-h{color:#17381B;text-shadow:1px 1px 0 #FFFAEB,2px 2px 0 #B8BAA4,3px 3px 0 #8D9276,5px 6px 10px rgba(23,56,27,.35);}
+.pj-about-h::after,.pj-hist-h::after{content:"";position:absolute;left:.04em;bottom:0;width:min(100%,5.5em);height:.14em;border-radius:999px;transform-origin:left;
+  background:linear-gradient(90deg,#FFFAEB,#6F8065 70%,transparent);}
+.pj-hist-h::after{background:linear-gradient(90deg,#17381B,#6F8065 70%,transparent);}
+.pj-about-p,.pj-hist-p{margin-top:.5rem;font-size:clamp(.9375rem,1.3vw,1.1875rem);line-height:1.5;text-align:left;text-wrap:pretty;}
+.pj-about-p{color:#FFFAEB;}
+.pj-hist-p{color:#17381B;}
+@supports (animation-timeline:view()){
+  .pj-about-h::after,.pj-hist-h::after{animation:pj-underline linear both;animation-timeline:view();animation-range:entry 10% cover 40%;}
+  @keyframes pj-underline{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+}
 .pj-coconut{justify-self:center;width:min(100%,23.6rem);height:auto;filter:drop-shadow(6px 9px 8px rgba(0,0,0,.35));}
 .pj-banana{justify-self:center;width:min(100%,25.5rem);height:auto;filter:drop-shadow(6px 9px 8px rgba(0,0,0,.35));}
 @media (max-width:60rem){
@@ -198,6 +212,22 @@ body{background:#FFFAEB;overflow-x:clip;}
   .pj-pill-1{--px:50%;--py:88%;--a:70vw;}
   .pj-pill-2{--px:50%;--py:24%;--a:70vw;}
   .pj-coconut,.pj-banana{width:min(70%,18rem);}
+}
+@media (max-width:40rem){
+  .pj-blob-dark{--blob-ar:924/800;padding:17% 14% 20% 16%;}
+  .pj-blob-cream{--blob-ar:918/1000;padding:40% 10% 18% 15%;}
+  .pj-about-p,.pj-hist-p{font-size:.9375rem;line-height:1.45;}
+  .pj-sec .pj-about-h,.pj-sec .pj-hist-h{font-size:2.25rem;}
+}
+@media (max-width:28rem){
+  .pj-blob-dark{padding:17% 13% 19% 15%;}
+  .pj-blob-cream{padding:42% 15% 21% 20%;}
+  .pj-about-p,.pj-hist-p{font-size:.875rem;line-height:1.42;}
+  .pj-sec .pj-about-h,.pj-sec .pj-hist-h{font-size:2rem;}
+}
+@media (max-width:22rem){
+  .pj-blob-cream{padding:44% 18% 22% 22%;}
+  .pj-about-p,.pj-hist-p{font-size:.84375rem;}
 }
 
 /* ---------- Review ---------- */
