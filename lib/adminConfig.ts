@@ -71,7 +71,17 @@ export const CONTENT: Record<string, { title: string; fields: FieldDef[] }> = {
   },
   site: {
     title: "Site Settings",
-    fields: [t("site_title", "Site Title (tab browser)"), t("logo_text", "Logo Text")],
+    fields: [
+      t("site_title", "Site Title (tab browser)"), 
+      t("logo_text", "Logo Text"),
+      t("nav_home", "Nav: Home"), 
+      t("nav_cari_toko", "Nav: Cari Toko"), 
+      t("nav_menu", "Nav: Menu"),
+      t("nav_about", "Nav: About"), 
+      t("nav_faq", "Nav: FAQ"), 
+      t("nav_wishlist", "Nav: List Aku (saat login)"),
+      t("nav_contact", "Nav: Contact"),
+    ],
   },
 };
 

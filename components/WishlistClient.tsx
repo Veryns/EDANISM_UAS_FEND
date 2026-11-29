@@ -92,6 +92,7 @@ export default function WishlistClient() {
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Navbar
         logoText={txt(content, "site.logo_text", "Pisang Ijo")}
+        content={content}
         user={user}
         onLogin={() => setAuthOpen(true)}
         onLogout={logout}

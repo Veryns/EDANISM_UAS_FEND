@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { User } from "@/lib/home";
+import { txt, type Content, type User } from "@/lib/home";
 
 export default function Navbar({
-  logoText = "Pisang Ijo", user, onLogin, onLogout,
-}: { logoText?: string; user: User | null; onLogin: () => void; onLogout: () => void }) {
+  logoText = "Pisang Ijo", content = {}, user, onLogin, onLogout,
+}: { logoText?: string; content?: Content; user: User | null; onLogin: () => void; onLogout: () => void }) {
+  // Nama menu bisa diganti dari Admin > Settings; kosong = pakai nama bawaan
+  const label = (key: string, fallback: string) => txt(content, `site.${key}`, fallback) || fallback;
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -39,13 +41,13 @@ export default function Navbar({
         </button>
         <div id="pjMenu" className={"pj-menu-panel" + (open ? " open" : "")}>
           <nav className="pj-nav" onClick={close}>
-            <Link href="/#beranda">Home</Link>
-            <Link href="/#cari-toko">Cari Toko</Link>
-            <Link href="/#menu">Menu</Link>
-            <Link href="/#tentang">About</Link>
-            <Link href="/#faq">FAQ</Link>
-            {user && <Link href="/wishlist">List Aku</Link>}
-            <Link href="/#kontak">Contact</Link>
+            <Link href="/#beranda">{label("nav_home", "Home")}</Link>
+            <Link href="/#cari-toko">{label("nav_cari_toko", "Cari Toko")}</Link>
+            <Link href="/#menu">{label("nav_menu", "Menu")}</Link>
+            <Link href="/#tentang">{label("nav_about", "About")}</Link>
+            <Link href="/#faq">{label("nav_faq", "FAQ")}</Link>
+            {user && <Link href="/wishlist">{label("nav_wishlist", "List Aku")}</Link>}
+            <Link href="/#kontak">{label("nav_contact", "Contact")}</Link>
           </nav>
           <div id="authArea" className="pj-auth">
             {user ? (
