@@ -559,3 +559,23 @@ body{background:#FFFAEB;overflow-x:clip;}
 .pj-select-list li.selected.active{background:#5B664E;}
 .pj-select-list li svg{flex:0 0 auto;}
 @media (prefers-reduced-motion:reduce){.pj-select-list{animation:none;}}
+
+/* ===== Card slideshow arrows (Toko Populer + Cari Toko rows) ===== */
+.pj-store .pj-store-media .image-slide-arrow,
+.pj-row .pj-row-img .image-slide-arrow{
+  top:50%;bottom:auto;transform:translateY(-50%);padding:0;
+  width:2.5rem;height:2.5rem;font-size:1.25rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,250,235,.28);border:1px solid rgba(255,250,235,.5);color:#fff;
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  box-shadow:0 3px 12px rgba(0,0,0,.28);
+  opacity:.85;transition:background .15s,color .15s,transform .15s,opacity .15s;
+}
+.pj-store .pj-store-media .image-slide-arrow:hover,
+.pj-row .pj-row-img .image-slide-arrow:hover{background:rgba(255,250,235,.7);color:#17381B;opacity:1;transform:translateY(-50%) scale(1.1);}
+.pj-store .pj-store-media .image-slide-prev,.pj-row .pj-row-img .image-slide-prev{left:.75rem;}
+.pj-store .pj-store-media .image-slide-next,.pj-row .pj-row-img .image-slide-next{right:.75rem;}
+.pj-row .pj-row-img .image-slide-arrow{width:2.25rem;height:2.25rem;}
+/* soft shade so white arrows stay readable on bright photos */
+.pj-store-media::after,.pj-row-img:has(.image-slideshow)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 22%,transparent 78%,rgba(0,0,0,.22));}
+.pj-store-media .image-slide-arrow,.pj-row-img .image-slide-arrow{z-index:3;}
