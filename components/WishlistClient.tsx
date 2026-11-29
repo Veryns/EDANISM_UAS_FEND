@@ -89,7 +89,7 @@ export default function WishlistClient() {
     site.stores.find((s) => s.id === storeDetailId) ?? stores.find((s) => s.id === storeDetailId);
 
   return (
-    <>
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Navbar
         logoText={txt(content, "site.logo_text", "Pisang Ijo")}
         user={user}
@@ -97,7 +97,7 @@ export default function WishlistClient() {
         onLogout={logout}
       />
 
-      <section className="section section-tinted" style={{ paddingTop: 56 }}>
+      <section className="section section-tinted" style={{ paddingTop: 56, flex: 1 }}>
         <div className="container">
           <div className="section-head section-head-center">
             <span className="eyebrow-mustard">List Aku</span>
@@ -205,6 +205,6 @@ export default function WishlistClient() {
         onClose={() => setMenuDetailId(null)}
         onOpenStore={openStore}
       />
-    </>
+    </div>
   );
 }
