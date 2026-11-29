@@ -139,9 +139,10 @@ body{background:#FFFAEB;overflow-x:clip;}
 .pj-mc{position:relative;z-index:1;display:flex;flex-direction:column;min-height:28.5rem;padding:3.875rem clamp(1.25rem,1.9vw,1.875rem) 1.25rem;cursor:pointer;font-family:var(--pj-slab);transition:transform .2s ease,color .2s ease;}
 .pj-mc::before{content:"";position:absolute;inset:0;z-index:-1;border:1.5px solid #2F4321;border-radius:clamp(3rem,5vw,4.5rem) clamp(3rem,5vw,4.5rem) 2.125rem 2.125rem;transform:perspective(700px) rotateX(5deg);transform-origin:50% 100%;transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;}
 .pj-mc-img{display:block;width:100%;aspect-ratio:269/190;object-fit:cover;border-radius:2.75rem 2.75rem 1.25rem 1.25rem;}
-.pj-mc-heart{position:absolute;left:1.375rem;top:1.375rem;width:2.125rem;height:2.125rem;padding:0;border:0;border-radius:50%;background:#2F4321;color:#FFFAEB;display:flex;align-items:center;justify-content:center;z-index:2;}
+.pj-mc-heart{position:relative;flex:none;width:2.25rem;height:2.25rem;padding:0;border:0;border-radius:50%;background:#2F4321;color:#FFFAEB;display:flex;align-items:center;justify-content:center;}
 .pj-mc-heart.saved{background:#B23A55;}
-.pj-mc-name{margin-top:1rem;font-size:1rem;line-height:1.375;color:#17381B;}
+.pj-mc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-top:1rem;}
+.pj-mc-name{flex:1;min-width:0;margin:0;font-size:1rem;line-height:1.375;color:#17381B;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .pj-mc-rate{margin-top:.35rem;font-family:var(--pj-body);font-size:.8125rem;line-height:1.55;}
 .pj-mc-rate b{font-weight:400;font-size:1.125rem;vertical-align:-1px;}
 .pj-mc-rate small{font-size:.6875rem;}

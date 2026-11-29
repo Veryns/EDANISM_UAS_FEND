@@ -22,15 +22,17 @@ export default function MenuCard({
         // eslint-disable-next-line @next/next/no-img-element
         <img className="pj-mc-img" src={img} alt={menu.nama} />
       )}
-      <button
-        className={"pj-mc-heart" + (wished ? " saved" : "")}
-        type="button"
-        title={wished ? "Hapus dari List Aku" : "Simpan ke List Aku"}
-        onClick={(e) => { e.stopPropagation(); onWish(); }}
-      >
-        <HeartIcon size={20} fill="currentColor" filled />
-      </button>
-      <h3 className="pj-mc-name">{menu.nama}</h3>
+      <div className="pj-mc-head">
+        <h3 className="pj-mc-name">{menu.nama}</h3>
+        <button
+          className={"pj-mc-heart" + (wished ? " saved" : "")}
+          type="button"
+          title={wished ? "Hapus dari List Aku" : "Simpan ke List Aku"}
+          onClick={(e) => { e.stopPropagation(); onWish(); }}
+        >
+          <HeartIcon size={20} fill="currentColor" filled />
+        </button>
+      </div>
       <p className="pj-mc-rate">
         {hasRating ? (<><b>★</b> {menu.rating} <small>( {menu.ulasan_count} ulasan )</small></>) : <small>Belum ada rating</small>}
       </p>
