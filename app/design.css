@@ -1,13 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap");
+
 :root{
-  --pj-body:'Palatino Linotype','Book Antiqua',Palatino,'TeX Gyre Pagella','Sorts Mill Goudy',Georgia,serif;
-  --pj-goudy:'Sorts Mill Goudy',Georgia,serif;
+  --pj-body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --pj-goudy:'Playfair Display',Georgia,serif;
   --pj-brand:'Caprasimo',serif;
   --pj-slab:'Arvo',serif;
   --pj-black:'Archivo Black',sans-serif;
   --pj-max:90rem;
   --pj-pad:clamp(1rem,4.2vw,3.75rem);
   --pj-header-h:clamp(4.25rem,6vw,6rem);
-  --pj-body-sans:'Inter','Segoe UI',system-ui,sans-serif;
+  --pj-body-sans:'Nunito','Segoe UI',system-ui,sans-serif;
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 @media (min-width:90.01rem){html:has(.pj-header){font-size:clamp(100%,calc(100% + (100vw - 1440px) * .00333),130%);}}
