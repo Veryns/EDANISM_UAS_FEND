@@ -21,7 +21,7 @@ export default function MenuDetailModal({
           <>
             <div className="detail-hero store-modal-hero">
               {imageList(menu.image_url).length ? (
-                <ImageSlideshow value={menu.image_url} alt={menu.nama} />
+                <ImageSlideshow value={menu.image_url} alt={menu.nama} zoomable />
               ) : (
                 <div className="detail-hero-placeholder">Ceritanya Gambar Menu</div>
               )}
