@@ -541,3 +541,21 @@ body{background:#FFFAEB;overflow-x:clip;}
   .modal-backdrop .modal.modal-lg.store-modal.menu-modal{height:92vh;}
   .modal-backdrop .modal.modal-lg.store-modal.menu-modal .menu-store-cta{display:none;}
 }
+
+/* ===== Custom dropdown (filter bar) ===== */
+.pj-filter .pj-field:has(.pj-select.open){position:relative;z-index:20;}
+.pj-select{position:relative;width:100%;}
+.pj-select-btn{width:100%;height:3.56rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:0 1.15rem 0 1.35rem;border:0;border-radius:1.8rem;background:#D1CFC6;color:#17381B;font-family:inherit;font-size:clamp(1rem,1.3vw,1.19rem);text-align:left;cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease;}
+.pj-select-btn:hover{background:#FFFFFF;transform:translateY(-2px);box-shadow:0 6px 12px rgba(0,0,0,.25);}
+.pj-select-btn:focus-visible,.pj-select.open .pj-select-btn{background:#FFFFFF;outline:none;box-shadow:0 0 0 3px #B8A39B;transform:none;}
+.pj-select-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pj-select-chev{flex:0 0 auto;color:#6F8065;transition:transform .2s ease;}
+.pj-select.open .pj-select-chev{transform:rotate(180deg);}
+.pj-select-list{position:absolute;left:0;right:0;top:calc(100% + .5rem);margin:0;padding:.45rem;list-style:none;background:#FFFAEB;border:2px solid #B8A39B;border-radius:1.5rem;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:pj-sel-in .16s ease;transform-origin:top center;}
+@keyframes pj-sel-in{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.pj-select-list li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem 1rem;border-radius:1.1rem;color:#17381B;font-size:clamp(1rem,1.25vw,1.12rem);cursor:pointer;transition:background-color .12s ease,color .12s ease;}
+.pj-select-list li.active{background:#E4E9DC;}
+.pj-select-list li.selected{background:#6F8065;color:#FFFAEB;font-weight:600;}
+.pj-select-list li.selected.active{background:#5B664E;}
+.pj-select-list li svg{flex:0 0 auto;}
+@media (prefers-reduced-motion:reduce){.pj-select-list{animation:none;}}
