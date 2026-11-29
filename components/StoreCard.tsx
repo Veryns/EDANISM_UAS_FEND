@@ -1,7 +1,7 @@
 "use client";
 
 import ImageSlideshow from "@/components/ImageSlideshow";
-import { HeartIcon } from "@/components/PjIcons";
+import HeartButton from "@/components/HeartButton";
 import { imageList, formatStoreHours, storeIsOpen, type Store } from "@/lib/home";
 
 // Kartu "Toko Populer" (kolom 1-3 pada desain)
@@ -28,14 +28,7 @@ export default function StoreCard({
       <p className="pj-store-hours">Jam Buka: {formatStoreHours(store)}</p>
       <p className={"pj-store-status " + (open ? "open" : "closed")}>{open ? "Buka sekarang" : "Tutup"}</p>
       <p className="pj-store-rate"><span>★</span> {store.rating}</p>
-      <button
-        className={"pj-heart" + (wished ? " saved" : "")}
-        type="button"
-        title={wished ? "Hapus dari List Aku" : "Simpan ke List Aku"}
-        onClick={(e) => { e.stopPropagation(); onWish(); }}
-      >
-        <HeartIcon size={24} filled />
-      </button>
+      <HeartButton className="pj-heart" wished={wished} onToggle={onWish} size={24} />
     </article>
   );
 }
