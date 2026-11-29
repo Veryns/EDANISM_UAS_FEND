@@ -20,6 +20,7 @@ export default function UserList({ onAuthFail }: { onAuthFail: () => void }) {
   const [role, setRole] = useState("");
   const [open, setOpen] = useState<number | null>(null);
   const [error, setError] = useState(false);
+  const [deleting, setDeleting] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     const params = new URLSearchParams();
@@ -35,6 +36,23 @@ export default function UserList({ onAuthFail }: { onAuthFail: () => void }) {
       setError(true);
     }
   }, [q, role, onAuthFail]);
+
+  async function remove(u: U) {
+    const extra = u.role === "toko" && u.store_nama ? `\n\nToko "${u.store_nama}" tidak ikut dihapus.` : "";
+    if (!window.confirm(`Hapus akun "${u.nama}" (${u.email})? Wishlist akun ini juga akan terhapus dan tindakan ini tidak bisa dibatalkan.${extra}`)) return;
+    setDeleting(u.id);
+    try {
+      const res = await fetch("/admin/api/users/" + u.id, { method: "DELETE" });
+      if (res.status === 401) return onAuthFail();
+      if (!res.ok) throw new Error();
+      if (open === u.id) setOpen(null);
+      setUsers((cur) => (cur ? cur.filter((x) => x.id !== u.id) : cur));
+    } catch {
+      window.alert("Gagal menghapus akun.");
+    } finally {
+      setDeleting(null);
+    }
+  }
 
   useEffect(() => {
     const id = window.setTimeout(load, 250);
@@ -80,6 +98,9 @@ export default function UserList({ onAuthFail }: { onAuthFail: () => void }) {
                 <td className="row-actions">
                   <button className="edit-btn" onClick={() => setOpen(open === u.id ? null : u.id)}>
                     {open === u.id ? "Tutup" : "Detail"}
+                  </button>
+                  <button className="delete-btn" disabled={deleting === u.id} onClick={() => remove(u)}>
+                    {deleting === u.id ? "Menghapus…" : "Hapus"}
                   </button>
                 </td>
               </tr>
