@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import ImageManager from "@/components/ImageManager";
 import { imageList } from "@/lib/home";
+import "../app/toko-dashboard.css";
 
 type MenuRow = { id: number; nama: string; harga?: string | null; image_url?: string | null };
 type Review = { id: number; nama: string; ulasan: string; waktu: string; stars: number; approved: number };
@@ -71,7 +72,7 @@ export default function TokoDashboardClient() {
           router.replace("/");
           return;
         }
-        setWhoami("Halo, " + d.nama);
+        setWhoami(d.nama || "");
         setReady(true);
         loadStore();
         loadMenu();
@@ -149,118 +150,156 @@ export default function TokoDashboardClient() {
 
   if (!ready) return null;
 
+  const initial = (whoami.trim().charAt(0) || "?").toUpperCase();
+  const avg =
+    reviewsLoaded && reviews.length
+      ? (reviews.reduce((sum, r) => sum + (Number(r.stars) || 0), 0) / reviews.length).toFixed(1)
+      : "–";
+
   return (
-    <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <Link href="/" className="logo">Pisang Ijo</Link>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <span style={{ color: "#D9E6DE", fontSize: "0.9rem" }}>{whoami}</span>
-            <Link href="/" className="btn btn-outline-light">Lihat Website</Link>
-            <button className="btn btn-outline-light" onClick={logout}>Logout</button>
+    <div className="td">
+      <header className="td-header">
+        <div className="td-header-in">
+          <Link href="/" className="td-logo">Pisang Ijo</Link>
+          <div className="td-actions">
+            <div className="td-user">
+              <span className="td-avatar" aria-hidden="true">{initial}</span>
+              <span className="td-user-name">Halo, {whoami}</span>
+            </div>
+            <Link href="/" className="td-pill">Lihat Website</Link>
+            <button type="button" className="td-pill" onClick={logout}>Logout</button>
           </div>
         </div>
       </header>
 
-      <section className="dash-wrap">
-        <h2>Dashboard Toko</h2>
-        <p className="section-sub" style={{ marginBottom: 24 }}>Kelola informasi toko kamu di sini.</p>
+      <section className="td-hero">
+        <div className="td-wrap">
+          <span className="td-badge">Panel Toko</span>
+          <h1 className="td-title">Dashboard Toko</h1>
+          <p className="td-sub">Kelola informasi toko kamu di sini.</p>
+          <div className="td-stats">
+            <div className="td-stat"><strong>{menuLoaded ? menus.length : "–"}</strong><span>Menu</span></div>
+            <div className="td-stat"><strong>{reviewsLoaded ? reviews.length : "–"}</strong><span>Ulasan</span></div>
+            <div className="td-stat"><strong>{avg}</strong><span>Rating</span></div>
+          </div>
+        </div>
+      </section>
 
-        <div className="dash-card">
-          <h3 style={{ marginBottom: 18 }}>Informasi Toko</h3>
-          <label className="dash-label">Gambar Toko</label>
-          <ImageManager
-            images={storeImages}
-            onChange={setStoreImages}
-            max={10}
-            onError={(t) => setStoreMsg({ text: t, ok: false })}
-          />
-          <p className="img-manager-hint">
-            Bisa pilih beberapa gambar sekaligus. Gambar pertama jadi sampul. Maks 3MB per gambar (JPG/PNG/WEBP).
-          </p>
+      <main className="td-main td-wrap">
+        {/* ===== Informasi Toko ===== */}
+        <div className="td-card">
+          <div className="td-card-head">
+            <div>
+              <h2 className="td-card-title">Informasi Toko</h2>
+              <p className="td-card-sub">Foto, alamat, dan jam operasional tokomu.</p>
+            </div>
+          </div>
+
+          <div className="td-upload">
+            <span className="td-label">Gambar Toko</span>
+            <ImageManager
+              images={storeImages}
+              onChange={setStoreImages}
+              max={10}
+              onError={(t) => setStoreMsg({ text: t, ok: false })}
+            />
+            <p className="td-hint">
+              Bisa pilih beberapa gambar sekaligus. Gambar pertama jadi sampul. Maks 3MB per gambar (JPG/PNG/WEBP).
+            </p>
+          </div>
 
           <form onSubmit={saveStore}>
-            <div className="dash-field">
-              <label htmlFor="storeNama">Nama Toko</label>
+            <div className="td-field">
+              <label className="td-label" htmlFor="storeNama">Nama Toko</label>
               <input id="storeNama" type="text" required value={store.nama} onChange={(e) => setStore({ ...store, nama: e.target.value })} />
             </div>
-            <div className="dash-field">
-              <label htmlFor="storeAlamat">Alamat</label>
+            <div className="td-field">
+              <label className="td-label" htmlFor="storeAlamat">Alamat</label>
               <textarea id="storeAlamat" rows={2} value={store.alamat} onChange={(e) => setStore({ ...store, alamat: e.target.value })} />
             </div>
-            <div className="dash-field">
-              <label htmlFor="storeMapsUrl">Link Google Maps</label>
+            <div className="td-field">
+              <label className="td-label" htmlFor="storeMapsUrl">Link Google Maps</label>
               <input id="storeMapsUrl" type="url" inputMode="url" placeholder="https://maps.app.goo.gl/..." value={store.maps_url} onChange={(e) => setStore({ ...store, maps_url: e.target.value })} />
-              <p className="img-manager-hint">Buka toko kamu di Google Maps, tekan Bagikan, lalu tempel tautannya di sini. Kosongkan untuk menghapus tombol peta.</p>
+              <p className="td-hint">Buka toko kamu di Google Maps, tekan Bagikan, lalu tempel tautannya di sini. Kosongkan untuk menghapus tombol peta.</p>
             </div>
-            <div className="dash-row">
-              <div className="dash-field">
-                <label htmlFor="storeJamBuka">Jam Buka</label>
+            <div className="td-row">
+              <div className="td-field">
+                <label className="td-label" htmlFor="storeJamBuka">Jam Buka</label>
                 <input id="storeJamBuka" type="time" value={store.jam_buka} onChange={(e) => setStore({ ...store, jam_buka: e.target.value })} />
               </div>
-              <div className="dash-field">
-                <label htmlFor="storeJamTutup">Jam Tutup</label>
+              <div className="td-field">
+                <label className="td-label" htmlFor="storeJamTutup">Jam Tutup</label>
                 <input id="storeJamTutup" type="time" value={store.jam_tutup} onChange={(e) => setStore({ ...store, jam_tutup: e.target.value })} />
               </div>
             </div>
-            <button type="submit" className="btn btn-mustard" style={{ width: "100%" }}>Simpan Perubahan</button>
-            {storeMsg && <div className={"dash-msg show " + (storeMsg.ok ? "ok" : "err")}>{storeMsg.text}</div>}
+            <button type="submit" className="td-btn">Simpan Perubahan</button>
+            {storeMsg && <div className={"td-msg show " + (storeMsg.ok ? "ok" : "err")}>{storeMsg.text}</div>}
           </form>
         </div>
 
-        <div className="dash-card">
-          <h3 style={{ marginBottom: 18 }}>Menu Toko</h3>
-          <div className="menu-list">
-            {!menuLoaded && <p className="section-sub">Memuat menu...</p>}
+        {/* ===== Menu Toko ===== */}
+        <div className="td-card">
+          <div className="td-card-head">
+            <div>
+              <h2 className="td-card-title">Menu Toko</h2>
+              <p className="td-card-sub">Tambah, ubah, atau hapus menu yang kamu jual.</p>
+            </div>
+          </div>
+
+          <div className="td-menu-list">
+            {!menuLoaded && <p className="td-empty">Memuat menu...</p>}
             {menuLoaded && menus.length === 0 && (
-              <p className="section-sub">Belum ada menu. Tambahkan menu pertama kamu di bawah.</p>
+              <p className="td-empty">Belum ada menu. Tambahkan menu pertama kamu di bawah.</p>
             )}
             {menus.map((m) => {
               const pics = imageList(m.image_url);
               return (
-                <div className="menu-row" key={m.id}>
+                <div className="td-menu-row" key={m.id}>
                   {pics[0] ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img className="menu-row-img" src={pics[0]} alt={m.nama} />
+                    <img className="td-menu-img" src={pics[0]} alt={m.nama} />
                   ) : (
-                    <div className="menu-row-img placeholder">Tanpa gambar</div>
+                    <div className="td-menu-img placeholder">Tanpa gambar</div>
                   )}
-                  <div className="menu-row-info">
-                    <strong>{m.nama}</strong>
-                    <span>
-                      {m.harga || "Harga belum diisi"}
-                      {pics.length > 1 ? ` · ${pics.length} foto` : ""}
-                    </span>
+                  <div className="td-menu-info">
+                    <strong className="td-menu-name">{m.nama}</strong>
+                    <div className="td-menu-meta">
+                      <span className={"td-price" + (m.harga ? "" : " empty")}>{m.harga || "Harga belum diisi"}</span>
+                      {pics.length > 1 && <span className="td-photos">{pics.length} foto</span>}
+                    </div>
                   </div>
-                  <div className="menu-row-actions">
-                    <button type="button" className="menu-row-edit" onClick={() => startEdit(m)}>Edit</button>
-                    <button type="button" className="menu-row-del" onClick={() => setConfirmId(m.id)}>Hapus</button>
+                  <div className="td-menu-actions">
+                    <button type="button" className="td-chip-btn" onClick={() => startEdit(m)}>Edit</button>
+                    <button type="button" className="td-chip-btn danger" onClick={() => setConfirmId(m.id)}>Hapus</button>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div className="menu-form-box">
-            <h4 style={{ margin: "0 0 14px" }}>{editingId !== null ? "Edit Menu" : "Tambah Menu Baru"}</h4>
-            <label className="dash-label">Gambar Menu</label>
-            <ImageManager
-              images={menuImages}
-              onChange={setMenuImages}
-              max={10}
-              onError={(t) => setMenuMsg({ text: t, ok: false })}
-            />
-            <p className="img-manager-hint">
-              Bisa pilih beberapa gambar sekaligus (maks 10). Gambar pertama jadi sampul. Maks 3MB per gambar.
-            </p>
+          <div className={"td-form-box" + (editingId !== null ? " editing" : "")}>
+            <h3 className="td-form-title">{editingId !== null ? "Edit Menu" : "Tambah Menu Baru"}</h3>
+
+            <div className="td-upload">
+              <span className="td-label">Gambar Menu</span>
+              <ImageManager
+                images={menuImages}
+                onChange={setMenuImages}
+                max={10}
+                onError={(t) => setMenuMsg({ text: t, ok: false })}
+              />
+              <p className="td-hint">
+                Bisa pilih beberapa gambar sekaligus (maks 10). Gambar pertama jadi sampul. Maks 3MB per gambar.
+              </p>
+            </div>
 
             <form id="menuForm" onSubmit={saveMenu}>
-              <div className="dash-field">
-                <label htmlFor="menuNama">Nama Menu</label>
+              <div className="td-field">
+                <label className="td-label" htmlFor="menuNama">Nama Menu</label>
                 <input id="menuNama" type="text" maxLength={100} required value={menuNama} onChange={(e) => setMenuNama(e.target.value)} />
               </div>
-              <div className="dash-field">
-                <label htmlFor="menuHarga">Harga</label>
+              <div className="td-field">
+                <label className="td-label" htmlFor="menuHarga">Harga</label>
                 <input
                   id="menuHarga"
                   type="text"
@@ -271,55 +310,63 @@ export default function TokoDashboardClient() {
                   onChange={(e) => setMenuHarga(rupiah(e.target.value))}
                 />
               </div>
-              <div style={{ display: "flex", gap: 10 }}>
-                <button type="submit" className="btn btn-mustard" style={{ flex: 1 }}>
+              <div className="td-btn-row">
+                <button type="submit" className="td-btn">
                   {editingId !== null ? "Simpan Perubahan" : "Tambah Menu"}
                 </button>
                 {editingId !== null && (
-                  <button type="button" className="btn-cancel-edit" onClick={exitEdit}>Batal</button>
+                  <button type="button" className="td-btn td-btn-ghost" onClick={exitEdit}>Batal</button>
                 )}
               </div>
-              {menuMsg && <div className={"dash-msg show " + (menuMsg.ok ? "ok" : "err")}>{menuMsg.text}</div>}
+              {menuMsg && <div className={"td-msg show " + (menuMsg.ok ? "ok" : "err")}>{menuMsg.text}</div>}
             </form>
           </div>
         </div>
 
-        <div className="dash-card">
-          <h3 style={{ marginBottom: 18 }}>Ulasan Masuk</h3>
+        {/* ===== Ulasan Masuk ===== */}
+        <div className="td-card">
+          <div className="td-card-head">
+            <div>
+              <h2 className="td-card-title">Ulasan Masuk</h2>
+              <p className="td-card-sub">Lihat apa kata pelanggan tentang tokomu.</p>
+            </div>
+          </div>
           <div>
-            {!reviewsLoaded && <p className="section-sub">Memuat ulasan...</p>}
-            {reviewsLoaded && reviews.length === 0 && <p className="section-sub">Belum ada ulasan masuk.</p>}
+            {!reviewsLoaded && <p className="td-empty">Memuat ulasan...</p>}
+            {reviewsLoaded && reviews.length === 0 && <p className="td-empty">Belum ada ulasan masuk.</p>}
             {reviews.map((r) => {
-              const n = Number(r.stars) || 5;
+              const n = Math.min(5, Math.max(0, Number(r.stars) || 5));
               return (
-                <div className="review-item" key={r.id}>
-                  <div className="stars">{"★".repeat(n) + "☆".repeat(5 - n)}</div>
-                  <strong>{r.nama}</strong>
-                  {Number(r.approved) !== 1 && (
-                    <span style={{ color: "#C9852A" }}> (menunggu approval admin)</span>
-                  )}
-                  <p style={{ margin: "6px 0 0" }}>{r.ulasan}</p>
-                  <p className="section-sub" style={{ margin: "4px 0 0", fontSize: "0.8rem" }}>{r.waktu}</p>
+                <div className="td-review" key={r.id}>
+                  <div className="td-review-top">
+                    <span className="td-review-name">
+                      {r.nama}
+                      {Number(r.approved) !== 1 && <span className="td-pending">Menunggu approval admin</span>}
+                    </span>
+                    <span className="td-stars">{"★".repeat(n) + "☆".repeat(5 - n)}</span>
+                  </div>
+                  <p className="td-review-text">{r.ulasan}</p>
+                  <p className="td-review-when">{r.waktu}</p>
                 </div>
               );
             })}
           </div>
         </div>
-      </section>
+      </main>
 
       <div
-        className={"confirm-overlay" + (confirmId !== null ? " open" : "")}
+        className={"td-overlay" + (confirmId !== null ? " open" : "")}
         onClick={(e) => { if (e.target === e.currentTarget) setConfirmId(null); }}
       >
-        <div className="confirm-box">
+        <div className="td-confirm">
           <h3>Konfirmasi</h3>
           <p>Hapus menu ini? Ulasan untuk menu ini juga ikut terhapus.</p>
-          <div className="confirm-actions">
-            <button type="button" className="confirm-cancel" onClick={() => setConfirmId(null)}>Batal</button>
-            <button type="button" className="confirm-ok" onClick={deleteMenu}>Ya, Hapus</button>
+          <div className="td-confirm-actions">
+            <button type="button" className="td-confirm-cancel" onClick={() => setConfirmId(null)}>Batal</button>
+            <button type="button" className="td-confirm-ok" onClick={deleteMenu}>Ya, Hapus</button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
