@@ -24,6 +24,10 @@ export default function StoreCard({
           <ImageSlideshow value={store.image_url} alt={store.nama} />
         </div>
       )}
+      <h3 className="pj-store-name">{store.nama}</h3>
+      <p className="pj-store-hours">Jam Buka: {formatStoreHours(store)}</p>
+      <p className={"pj-store-status " + (open ? "open" : "closed")}>{open ? "Buka sekarang" : "Tutup"}</p>
+      <p className="pj-store-rate"><span>★</span> {store.rating}</p>
       <button
         className={"pj-heart" + (wished ? " saved" : "")}
         type="button"
@@ -32,10 +36,6 @@ export default function StoreCard({
       >
         <HeartIcon size={24} filled />
       </button>
-      <h3 className="pj-store-name">{store.nama}</h3>
-      <p className="pj-store-hours">Jam Buka: {formatStoreHours(store)}</p>
-      <p className={"pj-store-status " + (open ? "open" : "closed")}>{open ? "Buka sekarang" : "Tutup"}</p>
-      <p className="pj-store-rate"><span>★</span> {store.rating}</p>
     </article>
   );
 }
