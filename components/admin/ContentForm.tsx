@@ -44,7 +44,7 @@ export default function ContentForm({ contentKey, onAuthFail }: { contentKey: st
   if (!loaded) return <SkeletonForm fields={Math.min(cfg.fields.length, 5)} />;
 
   return (
-    <div className="form-preview-row">
+    <div className={"form-preview-row" + (cfg.fields.length <= 2 ? " compact" : "")}>
       <form className="content-form" onSubmit={save}>
         <h3 className="sub-heading">{cfg.title}</h3>
         <div className="fields">
@@ -61,7 +61,7 @@ export default function ContentForm({ contentKey, onAuthFail }: { contentKey: st
       <aside className="preview-pane">
         <div className="preview-pane-label">Live Preview · tampilan situs</div>
         <div className="preview-surface preview-live">
-          <SitePreview target={CONTENT_TARGET[contentKey] || "beranda"} content={{ key: contentKey, data }} />
+          <SitePreview interactive target={CONTENT_TARGET[contentKey] || "beranda"} content={{ key: contentKey, data }} />
         </div>
       </aside>
     </div>

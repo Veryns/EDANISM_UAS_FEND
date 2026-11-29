@@ -164,6 +164,21 @@ h1,h2,h3{font-family:'Fraunces',serif;color:var(--green-deep);margin:0;}
   margin-bottom:0;
 }
 
+/* Form pendek (1-2 field): daftar langsung di bawah form, preview tetap penuh di kolom kanan tanpa mendorong daftar */
+@media (min-width:1001px){
+  .adm-page:has(> .form-preview-row.compact){
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(320px,460px);
+    grid-template-rows:auto auto 1fr;
+    column-gap:14px;
+    align-items:start;
+  }
+  .adm-page:has(> .form-preview-row.compact) > .form-preview-row.compact{display:contents;}
+  .form-preview-row.compact .content-form{grid-column:1;grid-row:1;}
+  .form-preview-row.compact .preview-pane{grid-column:2;grid-row:1 / span 3;}
+  .adm-page:has(> .form-preview-row.compact) > .list-block{grid-column:1;grid-row:2;}
+}
+
 .content-form{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
   padding:14px 16px;box-shadow:var(--shadow-sm);
