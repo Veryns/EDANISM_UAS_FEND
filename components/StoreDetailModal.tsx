@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import ImageSlideshow from "@/components/ImageSlideshow";
 import { formatStoreHours, imageList, storeIsOpen, type MenuItem, type Store } from "@/lib/home";
 
@@ -13,35 +14,46 @@ export default function StoreDetailModal({
   onOpenMenu: (id: number) => void;
 }) {
   const open = store ? storeIsOpen(store, now) : false;
+
+  useEffect(() => {
+    if (!store) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [store, onClose]);
+
   return (
     <div className={"modal-backdrop" + (store ? " active" : "")} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="modal modal-lg">
-        <button className="modal-close" onClick={onClose}>&times;</button>
+      <div className="modal modal-lg store-modal">
         {store && (
           <>
-            <div className="detail-hero">
+            <div className="detail-hero store-modal-hero">
               {imageList(store.image_url).length ? (
                 <ImageSlideshow value={store.image_url} alt={store.nama} />
               ) : (
                 <div className="detail-hero-placeholder">Ceritanya Gambar Toko</div>
               )}
             </div>
-            <div className="detail-content">
+
+            <div className="detail-content store-modal-body">
               <div className="detail-top">
-                <div>
-                  <span className={"detail-status " + (open ? "status-open" : "status-closed")}>
-                    {open ? "Buka sekarang" : "Tutup"}
-                  </span>
-                  <h3>{store.nama}</h3>
-                  <p className="meta">{store.alamat || "-"}</p>
-                </div>
-                <div className="detail-rating">
-                  <span className="rating">★ {store.rating || 0}</span>
-                </div>
+                <span className={"detail-status " + (open ? "status-open" : "status-closed")}>
+                  <i className="status-dot" />
+                  {open ? "Buka sekarang" : "Tutup"}
+                </span>
+                <h3>{store.nama}</h3>
+                <p className="meta">{store.alamat || "-"}</p>
               </div>
 
-              <div className="detail-info-row">
-                <div className="info-chip"><strong>Jam Buka</strong><span>{formatStoreHours(store)}</span></div>
+              <div className="store-stats">
+                <div className="stat-tile">
+                  <span className="stat-label">Rating</span>
+                  <span className="stat-value">★ {store.rating || 0}</span>
+                </div>
+                <div className="stat-tile">
+                  <span className="stat-label">Jam Buka</span>
+                  <span className="stat-value">{formatStoreHours(store)}</span>
+                </div>
               </div>
 
               {store.maps_url && (
@@ -55,7 +67,10 @@ export default function StoreDetailModal({
                 </a>
               )}
 
-              <h4>Menu Tersedia</h4>
+              <div className="menu-heading">
+                <h4>Menu Tersedia</h4>
+                {menus.length > 0 && <span className="menu-count">{menus.length} menu</span>}
+              </div>
               <div className="detail-menu-list">
                 {menus.length === 0 ? (
                   <p className="meta">Belum ada menu untuk toko ini.</p>
@@ -71,6 +86,7 @@ export default function StoreDetailModal({
                         <h5>{m.nama}</h5>
                         <span className="price">{m.harga || ""}</span>
                       </div>
+                      <span className="mini-menu-go" aria-hidden="true">›</span>
                     </div>
                   ))
                 )}
