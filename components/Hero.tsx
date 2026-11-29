@@ -35,7 +35,7 @@ export default function Hero({ content, onSearch }: { content: Content; onSearch
         <div className="pj-hero-media">
           <div className="pj-hero-circle" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="pj-hero-bowl" src="/design/bowl.png" alt="Semangkuk es pisang ijo di atas nampan anyaman" width={521} height={479} />
+          <img className="pj-hero-bowl" src="/design/bowl.webp" alt="Semangkuk es pisang ijo di atas nampan anyaman" width={1200} height={1109} />
         </div>
       </div>
     </section>
