@@ -78,7 +78,7 @@ export const LISTS: Record<string, ListConfig> = {
   stores: {
     title: "Toko",
     endpoint: "stores",
-    columns: ["sort_order","image_url", "nama", "alamat", "jam_buka", "status", "approval_status", "rating", "ulasan_count"],
+    columns: ["image_url", "nama", "alamat", "jam_buka", "status", "approval_status", "rating", "ulasan_count", "sort_order"],
     fields: [
       { name: "nama", label: "Nama Toko", type: "text", required: true },
       { name: "alamat", label: "Alamat", type: "text" },
@@ -97,7 +97,7 @@ export const LISTS: Record<string, ListConfig> = {
   menu: {
     title: "Menu",
     endpoint: "menu",
-    columns: ["sort_order", "image_url", "nama", "deskripsi", "harga", "store_id", "rating", "ulasan_count"],
+    columns: ["image_url", "nama", "deskripsi", "harga", "store_id", "rating", "ulasan_count"],
     fields: [
       { name: "nama", label: "Nama Menu", type: "text", required: true },
       { name: "deskripsi", label: "Deskripsi", type: "text" },
@@ -110,7 +110,7 @@ export const LISTS: Record<string, ListConfig> = {
   testimonials: {
     title: "Testimoni",
     endpoint: "testimonials",
-    columns: ["sort_order", "nama", "target_nama", "ulasan", "waktu", "stars", "approved"],
+    columns: ["nama", "target_nama", "ulasan", "waktu", "stars", "approved"],
     fields: [
       { name: "nama", label: "Nama", type: "text", required: true },
       { name: "ulasan", label: "Ulasan", type: "textarea" },
@@ -126,7 +126,7 @@ export const LISTS: Record<string, ListConfig> = {
   faqs: {
     title: "Pertanyaan",
     endpoint: "faqs",
-    columns: ["sort_order", "question", "answer"],
+    columns: ["question", "answer", "sort_order"],
     fields: [
       { name: "question", label: "Pertanyaan", type: "text", required: true },
       { name: "answer", label: "Jawaban", type: "textarea" },
