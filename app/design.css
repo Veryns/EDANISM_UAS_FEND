@@ -221,15 +221,15 @@ body{background:#FFFAEB;overflow-x:clip;}
   .pj-about-p,.pj-hist-p{font-size:.84375rem;}
 }
 
-.pj-review{isolation:isolate;--drip-h:clamp(6rem,24vw,21.6rem);--drip-off:clamp(2.5rem,7vw,6.3rem);margin-top:-2px;background:#FFFAEB;
+.pj-review{isolation:isolate;--drip-h:clamp(6rem,24vw,21.6rem);--drip-off:clamp(2.5rem,7vw,6.3rem);--drip-pk:calc(var(--drip-h) * 42 / 460);margin-top:-2px;background:#FFFAEB;
   padding:clamp(3rem,10.6vw,10rem) 0 calc(var(--drip-h) + var(--drip-off) + clamp(1.5rem,4vw,3rem));
   min-height:calc(min(100vw,var(--pj-max)) * .9 + var(--drip-h));}
 .pj-drip{position:absolute;z-index:0;left:0;right:0;pointer-events:none;}
-.pj-drip::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:calc(var(--drip-h) + 1px);background-repeat:no-repeat;background-size:100% 100%;}
-.pj-drip-1{top:var(--drip-off);bottom:var(--drip-h);background:#17381B;}
-.pj-drip-1::after{background-image:url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 viewBox=%220 1780 1920 460%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M-10.5745 1923.82C74.2875 2038.61 149.971 1985.7 222.121 1862.16C334.157 1643.38 433.385 1746.29 529.267 1933.3C601.048 2067.38 689.918 2033.27 785.478 1933.3C858.301 1871.43 915.449 1934.67 956.652 2021.05C1041.72 2165.72 1165.15 2100.75 1223.82 1987.85C1259.6 1911.59 1306.35 1950.67 1341.12 2042.39C1512.51 2351.17 1672.38 2286.79 1768.65 1923.82C1828.13 1786.97 1879.74 1797.63 1923.88 1862.16V0H-10.5745%22 fill=%22%2317381B%22/%3E %3C/svg%3E");}
-.pj-drip-2{top:0;bottom:calc(var(--drip-h) + var(--drip-off));background:#2B401F;}
-.pj-drip-2::after{background-image:url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 viewBox=%220 1780 1920 460%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M0 1923.82C84.228 2038.62 159.346 1985.7 230.957 1862.16C342.156 1643.38 440.644 1746.29 535.809 1933.3C607.054 2067.38 695.259 2033.27 790.106 1933.3C862.385 1871.43 919.106 1934.67 960 2021.05C1044.43 2165.72 1166.95 2100.75 1225.17 1987.85C1260.68 1911.59 1307.08 1950.67 1341.6 2042.39C1511.71 2351.17 1670.39 2286.79 1765.94 1923.82C1824.97 1786.97 1876.19 1797.63 1920 1862.16V0H0%22 fill=%22%232B401F%22/%3E %3C/svg%3E");}
+.pj-drip::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:calc(var(--drip-h) + var(--drip-pk) + 1px);background-repeat:no-repeat;background-size:100% 100%;}
+.pj-drip-1{top:var(--drip-off);bottom:calc(var(--drip-h) + var(--drip-pk));background:#17381B;}
+.pj-drip-1::after{background-image:url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 viewBox=%220 1738 1920 502%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M-10.5745 1923.82C74.2875 2038.61 149.971 1985.7 222.121 1862.16C334.157 1643.38 433.385 1746.29 529.267 1933.3C601.048 2067.38 689.918 2033.27 785.478 1933.3C858.301 1871.43 915.449 1934.67 956.652 2021.05C1041.72 2165.72 1165.15 2100.75 1223.82 1987.85C1259.6 1911.59 1306.35 1950.67 1341.12 2042.39C1512.51 2351.17 1672.38 2286.79 1768.65 1923.82C1828.13 1786.97 1879.74 1797.63 1923.88 1862.16V0H-10.5745%22 fill=%22%2317381B%22/%3E %3C/svg%3E");}
+.pj-drip-2{top:0;bottom:calc(var(--drip-h) + var(--drip-off) + var(--drip-pk));background:#2B401F;}
+.pj-drip-2::after{background-image:url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 viewBox=%220 1738 1920 502%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M0 1923.82C84.228 2038.62 159.346 1985.7 230.957 1862.16C342.156 1643.38 440.644 1746.29 535.809 1933.3C607.054 2067.38 695.259 2033.27 790.106 1933.3C862.385 1871.43 919.106 1934.67 960 2021.05C1044.43 2165.72 1166.95 2100.75 1225.17 1987.85C1260.68 1911.59 1307.08 1950.67 1341.6 2042.39C1511.71 2351.17 1670.39 2286.79 1765.94 1923.82C1824.97 1786.97 1876.19 1797.63 1920 1862.16V0H0%22 fill=%22%232B401F%22/%3E %3C/svg%3E");}
 .pj-rl-frame{--u:calc(100cqw * .96 / 1440);position:absolute;z-index:1;left:50%;top:0;bottom:var(--drip-h);width:100%;max-width:var(--pj-max);transform:translateX(-50%);container-type:inline-size;pointer-events:none;}
 .pj-sec img.pj-rl{position:absolute;max-width:none;height:auto;pointer-events:none;user-select:none;opacity:.2;
   left:calc(2cqw + var(--x) * var(--u));top:calc(var(--y,0) * var(--u));width:calc(var(--w) * var(--u));}
