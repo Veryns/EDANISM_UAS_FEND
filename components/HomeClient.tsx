@@ -356,7 +356,7 @@ export default function HomeClient({ only }: { only?: string }) {
           <div className="pj-about-row pj-about-top">
             <div className="pj-pill pj-pill-1" aria-hidden="true" />
             <div className="pj-blob-dark">
-              <h2 className="pj-about-h">About Us</h2>
+              <h2 className="pj-about-h">{txt(content, "about.heading", "About Us")}</h2>
               <p className="pj-about-p">
                 {txt(content, "about.description", "Pisang Ijo adalah platform yang menghubungkan para pecinta kuliner tradisional Makassar dengan mitra UMKM dan kedai lokal terbaik di seluruh Jabodetabek. Kami berkomitmen untuk melestarikan cita rasa nusantara melalui kemudahan pemesanan online, jaminan kebersihan, serta standar kualitas bahan baku kelapa dan pisang pilihan yang selalu segar setiap hari.")}
               </p>
