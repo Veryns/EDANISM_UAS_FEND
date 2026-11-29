@@ -66,6 +66,7 @@ export const CONTENT: Record<string, { title: string; fields: FieldDef[] }> = {
       ta("tagline", "Tagline"), t("help_email", "Help Email"),
       t("help_whatsapp", "Help WhatsApp"), t("legal_terms_label", "Terms Label"),
       t("legal_privacy_label", "Privacy Label"), t("copyright", "Copyright"),
+      t("instagram_url", "Instagram URL"),
     ],
   },
   site: {
