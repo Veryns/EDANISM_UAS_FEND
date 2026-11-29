@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { Faq } from "@/lib/home";
 
-// Gelembung percakapan: klik pertanyaan untuk membuka jawabannya
+// Gelembung percakapan: klik pertanyaan untuk membuka jawabannya.
+// Jawaban selalu dirender dan dibuka/ditutup lewat transisi CSS (tinggi + gelembung "muncul"), jadi ada animasi saat buka maupun tutup.
 export default function FaqAccordion({ faqs }: { faqs: Faq[] }) {
   const [openId, setOpenId] = useState<number | null | undefined>(undefined);
   const current = openId === undefined ? (faqs[0]?.id ?? null) : openId;
@@ -21,7 +22,13 @@ export default function FaqAccordion({ faqs }: { faqs: Faq[] }) {
             >
               {f.question}
             </button>
-            {open && <div className="pj-a"><p>{f.answer}</p></div>}
+            <div className="pj-a-wrap" aria-hidden={!open}>
+              <div className="pj-a-clip">
+                <div className="pj-a-in">
+                  <div className="pj-a"><p>{f.answer}</p></div>
+                </div>
+              </div>
+            </div>
           </div>
         );
       })}

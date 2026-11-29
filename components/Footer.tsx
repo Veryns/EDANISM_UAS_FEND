@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { txt, type Content } from "@/lib/home";
-import { FaInstagram, FaTiktok, FaFacebook } from "react-icons/fa6";
+import { FaInstagram, FaTiktok, FaFacebook, FaArrowUp } from "react-icons/fa6";
 
 export default function Footer({ content = {} }: { content?: Content }) {
   return (
@@ -43,7 +43,10 @@ export default function Footer({ content = {} }: { content?: Content }) {
           </div>
         </div>
         <div className="pj-f-line" />
-        <p className="pj-ft pj-f-copy">&copy; {txt(content, "footer.copyright", "2026 Pisang Ijo")}</p>
+        <div className="pj-f-bottom">
+          <p className="pj-ft pj-f-copy">&copy; {txt(content, "footer.copyright", "2026 Pisang Ijo")}</p>
+          <a href="#" className="pj-totop" aria-label="Kembali ke atas"><FaArrowUp /></a>
+        </div>
       </div>
     </footer>
   );
