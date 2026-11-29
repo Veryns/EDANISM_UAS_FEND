@@ -42,10 +42,10 @@ body{background:#FFFAEB;overflow-x:clip;}
 .pj-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-.4375rem) rotate(-45deg);}
 .pj-menu-panel{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:clamp(1rem,2vw,2rem);}
 .pj-nav{font-weight:400;display:flex;flex-wrap:wrap;gap:.25rem clamp(1rem,2.1vw,2.1rem);
-  font-family:var(--pj-body-sans); 
-  font-weight:600;                   
+  font-family:var(--pj-body-sans);
+  font-weight:600;
   font-size:clamp(1rem,1.4vw,1.2rem);line-height:2;letter-spacing:.01em;}
-.pj-nav a{color:#17381B;text-decoration:none;} 
+.pj-nav a{color:#17381B;text-decoration:none;font-weight:600;}
 .pj-auth{flex:none;}
 .pj-login{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:10rem;height:3.125rem;padding:0 1.75rem;border:1.5px solid #C9C4B2;border-radius:999px;background:#FFFAEB;box-shadow:3px 5px 8px rgba(0,0,0,.18);font-family:var(--pj-brand);font-size:1.125rem;color:#17381B;text-decoration:none;}
 .pj-login-sm{min-width:0;height:2.625rem;padding:0 1.25rem;font-size:1rem;}
@@ -96,22 +96,22 @@ body{background:#FFFAEB;overflow-x:clip;}
 .pj-toko-link{position:relative;font-size:clamp(1rem,1.32vw,1.1875rem);line-height:1.6;color:#FFFAEB !important;padding-bottom:.25rem;}
 .pj-store-grid{--g:clamp(1rem,3.4vw,3.1rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:clamp(1.5rem,3vw,2.5rem);}
 .pj-store{--r:clamp(3rem,7vw,6.25rem);position:relative;display:flex;flex-direction:column;border-radius:var(--r) var(--r) clamp(2.5rem,6.2vw,5.6rem) clamp(2.5rem,6.2vw,5.6rem);background:#FFFAEB;cursor:pointer;overflow:hidden;padding-bottom:clamp(1.25rem,2.4vw,2rem);transition:transform .2s ease,box-shadow .2s ease;}
-.pj-store:not(:has(.pj-store-media)){padding-top:clamp(5rem,9vw,7rem);}
+.pj-store:not(:has(.pj-store-media)){padding-top:clamp(2.5rem,5vw,4rem);}
 .pj-store-media{position:relative;aspect-ratio:382/350;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:#D1CFC6;}
 .pj-store-media .image-slideshow{position:absolute;inset:0;width:100%;height:100%;}
 .pj-store-media .image-slide{width:100%;height:100%;object-fit:cover;}
 .pj-store-media .image-slide-arrow{top:auto;bottom:0;transform:none;width:2.6rem;height:2.6rem;background:#FFFAEB;border:1px solid #2F4321;color:#17381B;box-shadow:none;font-size:1.375rem;}
 .pj-store-media .image-slide-prev{left:.875rem;}.pj-store-media .image-slide-next{right:.875rem;}
 .pj-store-media .image-slide-counter{display:none;}
-.pj-heart{position:absolute;left:1.3rem;top:1.4rem;width:2.625rem;height:2.625rem;padding:0;border:0;border-radius:50%;background:#2F4321;display:flex;align-items:center;justify-content:center;z-index:3;}
+.pj-heart{position:relative;flex:none;align-self:center;margin-top:auto;width:2.75rem;height:2.75rem;padding:0;cursor:pointer;border:0;border-radius:50%;background:#2F4321;display:flex;align-items:center;justify-content:center;z-index:3;}
 .pj-heart.saved{background:#B23A55;}
 .pj-heart svg{display:block;}
-.pj-store-name{margin:1.1rem 1.25rem .6rem;font-family:var(--pj-slab);font-size:clamp(1.1rem,1.4vw,1.25rem);line-height:1.4;text-align:center;color:#2F4321;}
-.pj-store-hours,.pj-store-status{font-size:.9375rem;line-height:1.6;text-align:center;padding:0 1rem;}
+.pj-store-name{margin:1.1rem 1.25rem .6rem;font-family:var(--pj-slab);font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.35;text-align:center;color:#2F4321;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.pj-store-hours,.pj-store-status{font-size:.9375rem;line-height:1.6;text-align:center;padding:0 1rem;overflow-wrap:anywhere;text-wrap:balance;}
 .pj-store-hours{color:#17381B;}
 .pj-store-status{margin-top:.5rem;font-weight:400;}
 .pj-store-status.open{color:#2E6B3A;}.pj-store-status.closed{color:#B3261E;}
-.pj-store-rate{margin-top:.9rem;font-size:.9375rem;line-height:1.75;text-align:center;color:#17381B;}
+.pj-store-rate{margin-top:.9rem;margin-bottom:.9rem;font-size:.9375rem;line-height:1.75;text-align:center;color:#17381B;}
 .pj-store-rate span{font-size:1.5rem;color:#17381B;vertical-align:-2px;}
 @media (hover:hover){.pj-store:hover{transform:translateY(-.875rem) scale(1.05);box-shadow:0 14px 28px rgba(23,56,27,.35);z-index:2;}}
 @media (max-width:64rem){
