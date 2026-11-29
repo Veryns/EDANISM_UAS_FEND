@@ -629,17 +629,8 @@ body{background:#FFFAEB;overflow-x:clip;}
   .pj-store-grid .pj-store,.heart-fx svg,.heart-fx::after,.heart-burst i{animation:none !important;}
 }
 
-/* ===== Perbaikan: blob About & Sejarah tidak lagi terpotong ===== */
-.pj-blob-dark,.pj-blob-cream{background:none;isolation:isolate;}
-.pj-blob-dark::before,.pj-blob-cream::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  background-repeat:no-repeat;background-size:100% 100%;
-}
-.pj-blob-dark::before{
-  top:-.1642%;right:-.1082%;bottom:-.1642%;left:-4.6537%;
-  background-image:url(/design/blob-dark.svg);
-}
-.pj-blob-cream::before{
-  top:-.1422%;right:-2.5054%;bottom:-.1422%;left:-.1089%;
-  background-image:url(/design/blob-cream.svg);
+
+.pj-menu-panel.pj-pv-open{
+  max-height:none;
+  overflow:visible;
 }
