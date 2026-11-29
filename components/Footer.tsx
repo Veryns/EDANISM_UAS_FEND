@@ -2,7 +2,18 @@ import Link from "next/link";
 import { txt, type Content } from "@/lib/home";
 import { FaInstagram, FaTiktok, FaFacebook, FaArrowUp } from "react-icons/fa6";
 
+// Rapikan URL dari admin: tambahkan https:// jika belum ada skema. Kosong = null (tombol tidak aktif).
+function socialHref(raw: string): string | null {
+  const v = raw.trim();
+  if (!v) return null;
+  return /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`;
+}
+
 export default function Footer({ content = {} }: { content?: Content }) {
+  const instagram = socialHref(txt(content, "footer.instagram_url", ""));
+  const tiktok = socialHref(txt(content, "footer.tiktok_url", ""));
+  const facebook = socialHref(txt(content, "footer.facebook_url", ""));
+
   return (
     <footer className="pj-sec pj-footer">
       <div className="pj-wrap">
@@ -12,9 +23,30 @@ export default function Footer({ content = {} }: { content?: Content }) {
             <div className="pj-ft pj-f-desc">
               {txt(content, "footer.tagline", "Platform untuk menjelajahi menu dan toko es pisang ijo").replace(/\s*\bdemo\b/gi, "")}
               <span className="pj-social">
-                <a href="#" aria-label="Instagram"><FaInstagram /></a>
-                <a href="#" aria-label="TikTok"><FaTiktok /></a>
-                <a href="#" aria-label="Facebook"><FaFacebook /></a>
+                <a
+                  aria-label="Instagram"
+                  {...(instagram
+                    ? { href: instagram, target: "_blank", rel: "noopener noreferrer" }
+                    : { "aria-disabled": true })}
+                >
+                  <FaInstagram />
+                </a>
+                <a
+                  aria-label="TikTok"
+                  {...(tiktok
+                    ? { href: tiktok, target: "_blank", rel: "noopener noreferrer" }
+                    : { "aria-disabled": true })}
+                >
+                  <FaTiktok />
+                </a>
+                <a
+                  aria-label="Facebook"
+                  {...(facebook
+                    ? { href: facebook, target: "_blank", rel: "noopener noreferrer" }
+                    : { "aria-disabled": true })}
+                >
+                  <FaFacebook />
+                </a>
               </span>
             </div>
           </div>
