@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AuthModal from "@/components/AuthModal";
+import StoreDetailModal from "@/components/StoreDetailModal";
+import MenuDetailModal from "@/components/MenuDetailModal";
 import { CardMedia } from "@/components/ImageSlideshow";
 import { txt, type Content, type MenuItem, type Store, type User } from "@/lib/home";
 
@@ -16,11 +18,20 @@ export default function WishlistClient() {
   const [data, setData] = useState<WishData>({ menu: [], stores: [] });
   const [authOpen, setAuthOpen] = useState(false);
 
+  // data lengkap (sama seperti web utama) untuk isi popup
+  const [site, setSite] = useState<WishData>({ menu: [], stores: [] });
+  const [now, setNow] = useState(() => new Date());
+  const [menuDetailId, setMenuDetailId] = useState<number | null>(null);
+  const [storeDetailId, setStoreDetailId] = useState<number | null>(null);
+
   useEffect(() => {
     document.title = "List yang Pengen Kamu Coba | Es Pisang Ijo";
     fetch("/api/site-content", { cache: "no-store" })
       .then((r) => r.json())
-      .then((d) => setContent(d.content || {}))
+      .then((d) => {
+        setContent(d.content || {});
+        setSite({ menu: d.menu || [], stores: d.stores || [] });
+      })
       .catch(() => {});
     fetch("/api/user/me")
       .then((r) => r.json())
@@ -29,6 +40,11 @@ export default function WishlistClient() {
       })
       .catch(() => {})
       .finally(() => setReady(true));
+  }, []);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 60000);
+    return () => window.clearInterval(id);
   }, []);
 
   const load = useCallback(async () => {
@@ -54,8 +70,23 @@ export default function WishlistClient() {
     setUser(null);
   }
 
+  function openStore(id: number) {
+    setMenuDetailId(null);
+    setStoreDetailId(id);
+  }
+  function openMenu(id: number) {
+    setStoreDetailId(null);
+    setMenuDetailId(id);
+  }
+
   const { menu, stores } = data;
   const empty = menu.length === 0 && stores.length === 0;
+
+  // pakai data lengkap dari site-content; kalau tidak ketemu, pakai data wishlist
+  const menuDetail =
+    site.menu.find((m) => m.id === menuDetailId) ?? menu.find((m) => m.id === menuDetailId);
+  const storeDetail =
+    site.stores.find((s) => s.id === storeDetailId) ?? stores.find((s) => s.id === storeDetailId);
 
   return (
     <>
@@ -90,14 +121,22 @@ export default function WishlistClient() {
               <h3 style={{ marginTop: 32 }}>Menu</h3>
               <div className="grid grid-4">
                 {menu.map((m) => (
-                  <div key={m.id} className="menu-card">
+                  <div
+                    key={m.id}
+                    className="menu-card"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => openMenu(m.id)}
+                  >
                     <CardMedia value={m.image_url} alt={m.nama} />
                     <div className="card-body">
                       <button
                         className="wishlist-btn saved"
                         type="button"
                         title="Hapus dari List"
-                        onClick={() => remove("menu", m.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          remove("menu", m.id);
+                        }}
                       >
                         ♥
                       </button>
@@ -112,14 +151,22 @@ export default function WishlistClient() {
               <h3 style={{ marginTop: 48 }}>Toko</h3>
               <div className="grid grid-3">
                 {stores.map((t) => (
-                  <div key={t.id} className="store-card">
+                  <div
+                    key={t.id}
+                    className="store-card"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => openStore(t.id)}
+                  >
                     <CardMedia value={t.image_url} alt={t.nama} />
                     <div className="card-body">
                       <button
                         className="wishlist-btn saved"
                         type="button"
                         title="Hapus dari List"
-                        onClick={() => remove("store", t.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          remove("store", t.id);
+                        }}
                       >
                         ♥
                       </button>
@@ -143,12 +190,21 @@ export default function WishlistClient() {
       <Footer content={content} />
 
       {authOpen && (
-        <AuthModal
-          initialTab="login"
-          onClose={() => setAuthOpen(false)}
-          onAuthed={setUser}
-        />
+        <AuthModal initialTab="login" onClose={() => setAuthOpen(false)} onAuthed={setUser} />
       )}
+
+      <StoreDetailModal
+        store={storeDetail}
+        menus={storeDetail ? site.menu.filter((m) => m.store_id === storeDetail.id) : []}
+        now={now}
+        onClose={() => setStoreDetailId(null)}
+        onOpenMenu={openMenu}
+      />
+      <MenuDetailModal
+        menu={menuDetail}
+        onClose={() => setMenuDetailId(null)}
+        onOpenStore={openStore}
+      />
     </>
   );
 }
