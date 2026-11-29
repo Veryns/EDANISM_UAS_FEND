@@ -370,7 +370,7 @@ export default function HomeClient({ only }: { only?: string }) {
             <img
               key={l.n}
               className={"pj-rl" + (l.b !== undefined ? " pj-rl-b" : "") + (l.cut ? " pj-rl-cut-" + l.cut : "")}
-              style={{ "--x": l.x, "--w": l.w, ...(l.b !== undefined ? { "--b": l.b } : { "--y": l.y }) } as CSSProperties & Record<`--${string}`, string | number | undefined>}
+              style={{ "--x": l.x, "--w": l.w, ...(l.b !== undefined ? { "--b": l.b } : { "--y": l.y }) } as unknown as CSSProperties}
               src={`/design/review-${l.n}.svg`}
               alt=""
               aria-hidden="true"
@@ -449,10 +449,6 @@ export default function HomeClient({ only }: { only?: string }) {
         <div className="pj-faq-bg" aria-hidden="true">
           <svg className="pj-cloud" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin meet">
             <g fill="#FFF9EC">
-              <ellipse cx="660" cy="330" rx="275" ry="150" />
-              <ellipse cx="830" cy="250" rx="215" ry="140" />
-              <ellipse cx="760" cy="395" rx="260" ry="90" />
-              <ellipse cx="900" cy="320" rx="160" ry="130" />
               <circle cx="175" cy="330" r="48" /><circle cx="215" cy="410" r="62" /><circle cx="205" cy="335" r="52" />
               <circle cx="1210" cy="232" r="52" /><circle cx="1292" cy="226" r="44" /><circle cx="1262" cy="262" r="42" />
             </g>
