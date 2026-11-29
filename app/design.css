@@ -628,3 +628,9 @@ body{background:#FFFAEB;overflow-x:clip;}
 @media (prefers-reduced-motion:reduce){
   .pj-store-grid .pj-store,.heart-fx svg,.heart-fx::after,.heart-burst i{animation:none !important;}
 }
+
+
+.pj-menu-panel.pj-pv-open{
+  max-height:none;
+  overflow:visible;
+}

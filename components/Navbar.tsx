@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 import { txt, type Content, type User } from "@/lib/home";
 
 export default function Navbar({
-  logoText = "Pisang Ijo", content = {}, user, onLogin, onLogout,
-}: { logoText?: string; content?: Content; user: User | null; onLogin: () => void; onLogout: () => void }) {
+  logoText = "Pisang Ijo", content = {}, forceOpen = false, user, onLogin, onLogout,
+}: { logoText?: string; content?: Content; forceOpen?: boolean; user: User | null; onLogin: () => void; onLogout: () => void }) {
   // Nama menu bisa diganti dari Admin > Settings; kosong = pakai nama bawaan
   const label = (key: string, fallback: string) => txt(content, `site.${key}`, fallback) || fallback;
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const isOpen = open || forceOpen;
 
   // Esc menutup menu; kembali ke lebar desktop juga menutupnya
   useEffect(() => {
@@ -32,14 +33,18 @@ export default function Navbar({
         <button
           type="button"
           className="pj-burger"
-          aria-label={open ? "Tutup menu" : "Buka menu"}
-          aria-expanded={open}
+          aria-label={
+            isOpen ? "Tutup menu" : "Buka menu"
+          }
+          aria-expanded={
+            isOpen
+          }
           aria-controls="pjMenu"
           onClick={() => setOpen((v) => !v)}
         >
           <span /><span /><span />
         </button>
-        <div id="pjMenu" className={"pj-menu-panel" + (open ? " open" : "")}>
+        <div id="pjMenu" className={"pj-menu-panel" + (isOpen ? " open" : "") + (forceOpen ? " pj-pv-open" : "")}>
           <nav className="pj-nav" onClick={close}>
             <Link href="/#beranda">{label("nav_home", "Home")}</Link>
             <Link href="/#cari-toko">{label("nav_cari_toko", "Cari Toko")}</Link>

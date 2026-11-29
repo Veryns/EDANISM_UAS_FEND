@@ -139,7 +139,8 @@ export default function HomeClient({ only }: { only?: string }) {
       const absTop = r.top + window.scrollY;
       // hero menimpa header, jadi mulai dari atas; section lain ditampilkan bersama header
       const top = t === "header" || t === "beranda" ? 0 : Math.max(0, absTop - headerH);
-      const height = t === "header" ? r.height : absTop + r.height - top;
+      const panel = t === "header" ? document.getElementById("pjMenu") : null;
+      const height = t === "header" ? r.height + (panel ? panel.getBoundingClientRect().height : 0) : absTop + r.height - top;
       // scroll ke section hanya saat target berganti, supaya scroll/klik admin di preview tidak di-reset
       if (lastScrolledTarget.current !== t) {
         lastScrolledTarget.current = t;
@@ -276,6 +277,9 @@ export default function HomeClient({ only }: { only?: string }) {
       <Navbar
         logoText={txt(content, "site.logo_text", "Pisang Ijo")}
         content={content}
+        forceOpen={
+          previewMode && pv?.target === "header"
+        }
         user={user}
         onLogin={() => setAuthTab("login")}
         onLogout={logout}
