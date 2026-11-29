@@ -51,6 +51,7 @@ export default function CrudTable({
   const cfg = LISTS[listKey];
   const [items, setItems] = useState<Item[] | null>(null);
   const [editing, setEditing] = useState<{ item: Item | null; values: Item } | null>(null);
+  const [q, setQ] = useState("");
 
   const load = useCallback(async () => {
     const res = await fetch(`/admin/api/${cfg.endpoint}`);
@@ -148,6 +149,23 @@ export default function CrudTable({
     }
     return cut(val);
   }
+  // Teks yang dipakai untuk pencarian (sama seperti yang terlihat di tabel)
+  function searchText(col: string, item: Item): string {
+    const val = item[col];
+    if (col === "store_id") return stores.find((x) => String(x.id) === String(val))?.nama ?? "";
+    if (col === "approved") return Number(val) === 1 ? "disetujui" : "menunggu";
+    if (col === "approval_status") return val === "approved" ? "disetujui" : val === "rejected" ? "ditolak" : "menunggu";
+    if (col === "status") return isOpen(item) ? "buka" : "tutup";
+    if (col === "image_url") return "";
+    return val == null ? "" : String(val);
+  }
+
+  const key = q.trim().toLowerCase();
+  const shown = !items
+    ? []
+    : key
+      ? items.filter((item) => cfg.columns.some((c) => searchText(c, item).toLowerCase().includes(key)))
+      : items;
 
   // Draf yang sedang diisi di form -> dikirim ke situs (iframe) sebagai item pengganti
   const patch = useMemo<PreviewPatch | undefined>(() => {
@@ -169,6 +187,17 @@ export default function CrudTable({
     <div className="list-block">
       <div className="list-head">
         <h3 className="sub-heading">Daftar {cfg.title}</h3>
+        <input
+        type="search"
+        placeholder={`Cari ${cfg.title.toLowerCase()}...`}
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        style={{
+          flex: 1, maxWidth: 320, margin: "0 16px", padding: "8px 14px",
+          border: "1px solid var(--border)", borderRadius: 999,
+          background: "var(--surface)", fontSize: "0.85rem", outline: "none",
+          }}
+          />
         <button type="button" className="btn-primary add-item-btn" onClick={() => open(null)}>+ Tambah {cfg.title}</button>
       </div>
 
@@ -180,6 +209,18 @@ export default function CrudTable({
           {items.length === 0 && (
             <tr><td colSpan={cfg.columns.length + 1} style={{ color: "#5B6B62" }}>Belum ada data.</td></tr>
           )}
+          {items.length > 0 && shown.length === 0 && (
+            <tr><td colSpan={cfg.columns.length + 1} style={{ color: "#5B6B62" }}>Tidak ada hasil untuk “{q}”.</td></tr>
+            )}
+            {shown.map((item) => (
+               <tr key={item.id}>
+                {cfg.columns.map((c) => <td key={c}>{cell(c, item)}</td>)}
+                <td className="row-actions">
+                  <button className="edit-btn" onClick={() => open(item)}>Edit</button>
+                   <button className="delete-btn" onClick={() => remove(item.id)}>Hapus</button>
+                </td>
+               </tr>
+               ))}
           {items.map((item) => (
             <tr key={item.id}>
               {cfg.columns.map((c) => <td key={c}>{cell(c, item)}</td>)}
